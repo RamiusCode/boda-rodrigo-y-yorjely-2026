@@ -47,31 +47,13 @@
       class="flex justify-center items-center mb-4 md:mb-20 relative h-16"
       id="palomas-container"
     >
-      <!-- Paloma izquierda -->
-      <div
-        class="absolute left-1/2"
-        id="paloma-izq"
-        style="transform: translateX(-100%);"
-      >
-        <img
-          src="/imagenes/paloma.png"
-          alt="Paloma izquierda"
-          class="w-16 md:w-32 lg:w-36 h-auto"
-        />
-      </div>
-
-      <!-- Paloma derecha (volteada) -->
-      <div
-        class="absolute right-1/2"
-        id="paloma-der"
-        style="transform: translateX(100%) scaleX(-1);"
-      >
-        <img
-          src="/imagenes/paloma.png"
-          alt="Paloma derecha"
-          class="w-16 md:w-32 lg:w-36 h-auto"
-        />
-      </div>
+      <!-- Anillos de boda -->
+      <img
+        src="/imagenes/anillos.png"
+        alt="Anillos de boda"
+        id="anillos"
+        class="w-16 md:w-28 lg:w-32 h-auto"
+      />
     </div>
 
     <!-- 💍 Texto "Acompáñanos este día tan especial" -->
@@ -176,8 +158,7 @@
       let separacionActual = getSeparacion();
 
       // 🎯 ESTADO INICIAL - SUAVE Y ELEGANTE
-      gsap.set("#paloma-izq", { opacity: 0, x: -250, y: -20 });
-      gsap.set("#paloma-der", { opacity: 0, x: 250, y: -20 });
+      gsap.set("#anillos", { opacity: 0, scale: 0.6, y: -20 });
 
       // Flores laterales (ENCIMA)
       gsap.set("#hoja-fecha-izq", {
@@ -228,36 +209,18 @@
           separacionActual = getSeparacion();
           const tl = gsap.timeline();
 
-          // 1️⃣ PALOMAS - Vuelo suave y delicado
+          // 1️⃣ ANILLOS - Aparición suave y elegante
           tl.to(
-            "#paloma-izq, #paloma-der",
+            "#anillos",
             {
               opacity: 1,
-              duration: 2,
-              ease: "power1.inOut",
+              scale: 1,
+              y: 0,
+              duration: 1.6,
+              ease: "back.out(1.4)",
             },
             0,
           )
-            .to(
-              "#paloma-izq",
-              {
-                x: -separacionActual,
-                y: 0,
-                duration: 3,
-                ease: "power2.inOut",
-              },
-              0,
-            )
-            .to(
-              "#paloma-der",
-              {
-                x: separacionActual,
-                y: 0,
-                duration: 3,
-                ease: "power2.inOut",
-              },
-              0,
-            )
             // 2️⃣ TEXTO INVITACIÓN - Desliza desde la izquierda
             .to(
               "#texto-invitacion",
@@ -463,7 +426,7 @@
           const tl = gsap.timeline();
 
           tl.to(
-            "#paloma-izq, #paloma-der, #hoja-fecha-izq, #hoja-fecha-der, #hoja-dorada-fecha-izq, #hoja-dorada-fecha-der, #texto-invitacion, #anio-evento, #fecha-evento, #hora-evento",
+            "#anillos, #hoja-fecha-izq, #hoja-fecha-der, #hoja-dorada-fecha-izq, #hoja-dorada-fecha-der, #texto-invitacion, #anio-evento, #fecha-evento, #hora-evento",
             {
               opacity: 0,
               duration: 0.5,
@@ -471,13 +434,8 @@
             },
           )
             .to(
-              "#paloma-izq",
-              { x: -250, y: -20, duration: 0.6, ease: "power2.in" },
-              "<",
-            )
-            .to(
-              "#paloma-der",
-              { x: 250, y: -20, duration: 0.6, ease: "power2.in" },
+              "#anillos",
+              { scale: 0.6, y: -20, duration: 0.6, ease: "power2.in" },
               "<",
             )
             .to(
@@ -560,12 +518,7 @@
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
-          const nuevaSeparacion = getSeparacion();
-          if (nuevaSeparacion !== separacionActual) {
-            separacionActual = nuevaSeparacion;
-            gsap.to("#paloma-izq", { x: -separacionActual, duration: 0.3 });
-            gsap.to("#paloma-der", { x: separacionActual, duration: 0.3 });
-          }
+          separacionActual = getSeparacion();
         }, 150);
       });
 
